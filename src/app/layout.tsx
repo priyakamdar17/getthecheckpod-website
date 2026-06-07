@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Oswald, DM_Serif_Display } from "next/font/google";
+import { Inter, Oswald, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -12,7 +12,7 @@ const oswald = Oswald({
   weight: ["400", "500", "600", "700"],
 });
 
-const dmSerif = DM_Serif_Display({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   variable: "--font-serif",
   weight: "400",
@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.className} ${oswald.variable} ${dmSerif.variable}`}>
+    <html lang="en" className={`${inter.className} ${oswald.variable} ${instrumentSerif.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">{children}</body>
     </html>
   );

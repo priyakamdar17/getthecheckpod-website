@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-12 text-foreground/20 text-xs">
-          &copy; 2025 Get the Check LLC
+          &copy; 2026 Get the Check LLC
         </p>
       </div>
     </footer>
