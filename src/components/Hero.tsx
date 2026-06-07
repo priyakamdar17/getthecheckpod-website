@@ -1,70 +1,55 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-
-const stats = [
-  { value: "10M+", label: "Social Media Views" },
-  { value: "25K", label: "Followers" },
-  { value: "Top 50", label: "Technology Podcast" },
-  { value: "7.5%", label: "Engagement Rate" },
-];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: [0, 0, 0.2, 1] as const },
-  }),
-};
 
 export default function Hero() {
   return (
-    <section className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-foreground"
-        >
-          Get the <span className="text-brand-red">Check</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto"
-        >
-          Three best friends talking about tech the way our group chat does.
-        </motion.p>
-
+    <section className="bg-white pt-6 pb-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8"
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-3 gap-3 sm:gap-4"
         >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              custom={i}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-              className="bg-brand-yellow/60 rounded-xl p-6"
-            >
-              <div className="font-heading text-3xl sm:text-4xl font-bold text-brand-red">
-                {stat.value}
-              </div>
-              <div className="mt-2 text-sm text-muted-foreground">
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+            <Image
+              src="/images/hero-1.png"
+              alt="Anika, Maya, and Priya"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+            <Image
+              src="/images/hero-2.jpg"
+              alt="Recording a podcast episode"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+            <Image
+              src="/images/hero-3.jpg"
+              alt="At an event"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
         </motion.div>
+
+        <motion.h2
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-6 text-xl sm:text-2xl md:text-3xl font-medium text-foreground leading-snug max-w-md"
+        >
+          Three best friends talking about tech the way our group chat does.
+        </motion.h2>
       </div>
     </section>
   );

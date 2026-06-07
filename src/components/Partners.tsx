@@ -1,48 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const partners = [
-  "OpenAI",
-  "Cognition Lab",
-  "Gap",
-  "Banana Republic",
+  { name: "OpenAI", src: "/images/partner-openai.png" },
+  { name: "Cognition Lab", src: "/images/partner-cognition.png" },
+  { name: "Partner", src: "/images/partner-4.png" },
+  { name: "Banana Republic", src: "/images/partner-banana-republic.png" },
+  { name: "Gap", src: "/images/partner-gap.png" },
 ];
 
 export default function Partners() {
   return (
-    <section className="bg-brand-yellow/40 py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-        <motion.h2
+    <section className="bg-white py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.h3
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground"
+          className="text-2xl sm:text-3xl font-medium text-foreground"
         >
-          Our Partners
-        </motion.h2>
+          Select Collaborators
+        </motion.h3>
 
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center"
+          className="mt-10 flex flex-wrap items-center gap-8 sm:gap-12"
         >
-          {partners.map((partner, i) => (
-            <motion.div
-              key={partner}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-white rounded-xl px-8 py-6 shadow-sm w-full flex items-center justify-center"
-            >
-              <span className="font-heading text-lg font-semibold uppercase tracking-wide text-foreground/70">
-                {partner}
-              </span>
-            </motion.div>
+          {partners.map((partner) => (
+            <div key={partner.name} className="relative h-12 sm:h-16 w-auto">
+              <Image
+                src={partner.src}
+                alt={partner.name}
+                width={150}
+                height={64}
+                className="h-full w-auto object-contain"
+              />
+            </div>
           ))}
         </motion.div>
       </div>
