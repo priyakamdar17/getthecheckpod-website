@@ -15,13 +15,14 @@ const socials = [
 
 export default function HomeLanding() {
   return (
-    <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 relative">
-      <div className="text-center max-w-4xl">
+    <main className="flex-1 grid md:grid-cols-2 overflow-hidden bg-brand-red">
+      {/* Left — text content */}
+      <div className="flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-10">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground leading-[1.05]"
+          className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-brand-yellow leading-[1.08]"
         >
           Three best friends talking about tech the way our group chat does.
         </motion.h1>
@@ -30,7 +31,7 @@ export default function HomeLanding() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-5"
+          className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
         >
           {socials.map((s, i) => (
             <motion.a
@@ -42,7 +43,7 @@ export default function HomeLanding() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 + i * 0.05 }}
-              className="flex items-center justify-center w-12 h-12 bg-foreground text-white rounded-2xl hover:bg-brand-red hover:scale-110 transition-all duration-200"
+              className="flex items-center justify-center w-11 h-11 bg-brand-yellow/15 text-brand-yellow rounded-xl hover:bg-brand-yellow hover:text-brand-red hover:scale-110 transition-all duration-200"
             >
               {s.icon}
             </motion.a>
@@ -53,18 +54,82 @@ export default function HomeLanding() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.5 }}
-          className="mt-8 sm:mt-10"
+          className="mt-8 flex flex-col items-start gap-2"
         >
+          <a
+            href="https://www.youtube.com/@getthecheckpod"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-brand-yellow text-brand-red font-semibold px-7 py-3.5 rounded-xl text-sm hover:bg-white transition-colors"
+          >
+            Watch Now
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </a>
           <Link
             href="/about"
-            className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-deep-red text-white font-semibold px-8 py-4 rounded-2xl text-base transition-colors"
+            className="text-sm text-brand-yellow/50 hover:text-brand-yellow transition-colors px-1 py-1"
           >
-            More Info
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
+            More info
           </Link>
         </motion.div>
+      </div>
+
+      {/* Right — logo text + hosts layered on red */}
+      <div className="relative hidden md:block overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="absolute top-6 left-0 right-0 z-10 px-6"
+        >
+          <Image
+            src="/images/hero-logo-text.png"
+            alt="Get the Check — Tech + News"
+            width={600}
+            height={300}
+            className="w-full h-auto"
+            priority
+          />
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="absolute bottom-0 left-0 right-0 z-20"
+        >
+          <Image
+            src="/images/hero-hosts.png"
+            alt="Anika, Maya, and Priya"
+            width={1080}
+            height={1080}
+            className="w-full h-auto"
+            priority
+          />
+        </motion.div>
+      </div>
+
+      {/* Mobile */}
+      <div className="relative md:hidden overflow-hidden aspect-square">
+        <div className="absolute top-4 left-0 right-0 z-10 px-4">
+          <Image
+            src="/images/hero-logo-text.png"
+            alt="Get the Check — Tech + News"
+            width={600}
+            height={300}
+            className="w-full h-auto"
+          />
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 z-20">
+          <Image
+            src="/images/hero-hosts.png"
+            alt="Anika, Maya, and Priya"
+            width={1080}
+            height={1080}
+            className="w-full h-auto"
+          />
+        </div>
       </div>
     </main>
   );

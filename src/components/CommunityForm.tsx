@@ -46,6 +46,7 @@ export default function CommunityForm() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [validationError, setValidationError] = useState("");
   const [direction, setDirection] = useState(1);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -59,15 +60,36 @@ export default function CommunityForm() {
     return () => clearTimeout(timer);
   }, [step]);
 
+  const validate = useCallback((): string | null => {
+    const val = currentValue.trim();
+    if (!val) return "This field is required.";
+    if (current.id === "linkedin") {
+      if (!/^https?:\/\/(www\.)?linkedin\.com\/in\/[\w-]+\/?$/i.test(val)) {
+        return "Please enter a valid LinkedIn URL (e.g. https://linkedin.com/in/yourname)";
+      }
+    }
+    if (current.id === "email") {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        return "Please enter a valid email address.";
+      }
+    }
+    return null;
+  }, [currentValue, current]);
+
   const goNext = useCallback(() => {
-    if (!currentValue.trim()) return;
+    const error = validate();
+    if (error) {
+      setValidationError(error);
+      return;
+    }
+    setValidationError("");
     if (isLastStep) {
       handleSubmit();
     } else {
       setDirection(1);
       setStep((s) => s + 1);
     }
-  }, [currentValue, isLastStep, step]);
+  }, [currentValue, isLastStep, step, validate]);
 
   const goBack = useCallback(() => {
     if (step > 0) {
@@ -150,28 +172,24 @@ export default function CommunityForm() {
   };
 
   return (
-    <div className="fixed inset-0 bg-white flex flex-col">
-      {/* Progress bar */}
-      <div className="h-1 bg-gray-100">
-        <motion.div
-          className="h-full bg-brand-red"
-          initial={{ width: 0 }}
-          animate={{ width: `${((step + 1) / totalSteps) * 100}%` }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-        />
-      </div>
-
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 sm:px-8 py-4">
-        <a
-          href="/"
-          className="font-heading text-sm font-bold uppercase tracking-widest text-brand-red"
-        >
-          GET THE CHECK
-        </a>
-        <span className="text-sm text-muted-foreground tabular-nums">
-          {step + 1} of {totalSteps}
-        </span>
+    <div className="fixed inset-0 bg-brand-red flex flex-col">
+      {/* Progress bar + step indicators */}
+      <div className="px-4 sm:px-8 pt-6 pb-2">
+        <div className="flex items-center gap-2">
+          {questions.map((_, i) => (
+            <div key={i} className="flex-1 h-1.5 rounded-full overflow-hidden bg-brand-yellow/20">
+              <motion.div
+                className="h-full rounded-full bg-brand-yellow"
+                initial={{ width: 0 }}
+                animate={{ width: i <= step ? "100%" : "0%" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+              />
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-right text-xs text-brand-yellow/40">
+          Question {step + 1} of {totalSteps}
+        </p>
       </div>
 
       {/* Question area */}
@@ -187,36 +205,40 @@ export default function CommunityForm() {
               exit="exit"
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="text-brand-red font-medium mb-2 text-sm">
+              <p className="text-brand-yellow/60 font-medium mb-2 text-sm">
                 {current.number} →
               </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium text-foreground mb-8">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium text-brand-yellow mb-8">
                 {current.question}
               </h2>
               <input
                 ref={inputRef}
                 type={current.type}
                 value={currentValue}
-                onChange={(e) =>
-                  setAnswers((a) => ({ ...a, [current.id]: e.target.value }))
-                }
+                onChange={(e) => {
+                  setAnswers((a) => ({ ...a, [current.id]: e.target.value }));
+                  if (validationError) setValidationError("");
+                }}
                 onKeyDown={handleKeyDown}
                 placeholder={current.placeholder}
                 min={current.type === "number" ? 13 : undefined}
                 max={current.type === "number" ? 120 : undefined}
-                className="w-full bg-transparent border-0 border-b-2 border-gray-200 focus:border-brand-red focus:outline-none text-xl sm:text-2xl py-3 placeholder:text-gray-300 transition-colors"
+                className="w-full bg-transparent border-0 border-b-2 border-brand-yellow/30 focus:border-brand-yellow focus:outline-none text-xl sm:text-2xl py-3 text-brand-yellow placeholder:text-brand-yellow/25 transition-colors"
                 autoComplete="off"
               />
 
+              {validationError && (
+                <p className="mt-3 text-sm text-brand-yellow/80">{validationError}</p>
+              )}
               {status === "error" && (
-                <p className="mt-4 text-sm text-brand-red">{errorMsg}</p>
+                <p className="mt-3 text-sm text-brand-yellow/80">{errorMsg}</p>
               )}
 
               <div className="mt-8 flex items-center gap-3">
                 <button
                   onClick={goNext}
                   disabled={!currentValue.trim() || status === "loading"}
-                  className="px-6 py-3 bg-brand-red text-white font-medium rounded-lg hover:bg-brand-deep-red transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-6 py-3 bg-brand-yellow text-brand-red font-medium rounded-lg hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {status === "loading"
                     ? "Submitting..."
@@ -224,13 +246,13 @@ export default function CommunityForm() {
                       ? "Submit"
                       : "OK"}
                   {status !== "loading" && (
-                    <span className="text-white/60 text-xs">
+                    <span className="text-brand-red/60 text-xs">
                       ✓
                     </span>
                   )}
                 </button>
-                <span className="text-xs text-muted-foreground hidden sm:block">
-                  press <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-xs font-mono">Enter</kbd>
+                <span className="text-xs text-brand-yellow/30 hidden sm:block">
+                  press <kbd className="px-1.5 py-0.5 bg-brand-yellow/10 rounded text-xs font-mono text-brand-yellow/50">Enter</kbd>
                 </span>
               </div>
             </motion.div>
@@ -243,7 +265,7 @@ export default function CommunityForm() {
         <button
           onClick={goBack}
           disabled={step === 0}
-          className="w-9 h-9 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-9 h-9 flex items-center justify-center rounded bg-brand-yellow/15 hover:bg-brand-yellow/30 text-brand-yellow transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Previous question"
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
@@ -253,7 +275,7 @@ export default function CommunityForm() {
         <button
           onClick={goNext}
           disabled={!currentValue.trim()}
-          className="w-9 h-9 flex items-center justify-center rounded bg-gray-100 hover:bg-gray-200 text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-9 h-9 flex items-center justify-center rounded bg-brand-yellow/15 hover:bg-brand-yellow/30 text-brand-yellow transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Next question"
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>

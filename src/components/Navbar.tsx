@@ -10,19 +10,27 @@ const socials = [
   { name: "Substack", href: "https://getthecheckpod.substack.com", icon: <svg viewBox="0 0 24 24" fill="currentColor" className="h-[18px] w-[18px]"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" /></svg> },
 ];
 
-export default function Navbar() {
+export default function Navbar({ variant = "light" }: { variant?: "light" | "dark" }) {
+  const isDark = variant === "dark";
+
   return (
     <nav className="py-5 sm:py-6">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 flex items-center justify-between">
         <Link href="/">
-          <Image
-            src="/images/logo.png"
-            alt="Get the Check Podcast"
-            width={160}
-            height={25}
-            className="h-5 sm:h-6 w-auto"
-            priority
-          />
+          {isDark ? (
+            <span className="font-heading text-sm font-bold uppercase tracking-[0.25em] text-white">
+              GET THE CHECK
+            </span>
+          ) : (
+            <Image
+              src="/images/logo.png"
+              alt="Get the Check Podcast"
+              width={160}
+              height={25}
+              className="h-5 sm:h-6 w-auto"
+              priority
+            />
+          )}
         </Link>
 
         <div className="flex items-center gap-4 sm:gap-5">
@@ -32,7 +40,7 @@ export default function Navbar() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground/80 hover:text-brand-red transition-colors duration-200"
+              className={isDark ? "text-white/70 hover:text-white transition-colors duration-200" : "text-foreground/80 hover:text-brand-red transition-colors duration-200"}
               aria-label={s.name}
             >
               {s.icon}

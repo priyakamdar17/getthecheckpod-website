@@ -5,8 +5,7 @@ import SubscribeModal from "@/components/SubscribeModal";
 export default function Home() {
   return (
     <>
-      <div className="h-dvh flex flex-col overflow-hidden">
-        <Navbar />
+      <div className="h-dvh flex flex-col overflow-hidden bg-brand-red">
         <HomeLanding />
       </div>
       <SubscribeModal />

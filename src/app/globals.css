@@ -47,8 +47,8 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --color-brand-red: #cf2222;
-  --color-brand-deep-red: #b22222;
+  --color-brand-red: #b42322;
+  --color-brand-deep-red: #8e1c1b;
   --color-brand-yellow: #faf5d0;
 }
 
@@ -59,18 +59,18 @@
   --card-foreground: #1a1a1a;
   --popover: #ffffff;
   --popover-foreground: #1a1a1a;
-  --primary: #cf2222;
+  --primary: #b42322;
   --primary-foreground: #ffffff;
-  --secondary: #faf5d0;
+  --secondary: #f0dca0;
   --secondary-foreground: #1a1a1a;
   --muted: #f5f5f5;
   --muted-foreground: #6b6b6b;
-  --accent: #faf5d0;
+  --accent: #f0dca0;
   --accent-foreground: #1a1a1a;
-  --destructive: #cf2222;
+  --destructive: #b42322;
   --border: #e5e5e5;
   --input: #e5e5e5;
-  --ring: #cf2222;
+  --ring: #b42322;
   --chart-1: #cf2222;
   --chart-2: #b22222;
   --chart-3: #faf5d0;
