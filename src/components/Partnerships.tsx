@@ -30,40 +30,45 @@ export default function Partnerships() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-start">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
+    <section className="py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-medium text-foreground"
+            transition={{ duration: 0.6 }}
           >
-            Let&apos;s Partner!
-          </motion.h3>
+            <h3 className="font-serif text-5xl sm:text-6xl md:text-7xl text-foreground leading-[1.05]">
+              Let&apos;s
+              <br />
+              Partner!
+            </h3>
+          </motion.div>
 
           <div>
             {partnerships.map((p, i) => (
               <motion.div
                 key={p.title}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="border-t border-foreground/20 last:border-b"
+                className="border-t border-foreground/10 last:border-b"
               >
                 <button
                   onClick={() =>
                     setOpenIndex(openIndex === i ? null : i)
                   }
-                  className="w-full flex items-center justify-between py-5 text-left"
+                  className="w-full flex items-center justify-between py-6 text-left group"
                 >
-                  <span className="text-lg sm:text-xl font-medium text-foreground">
+                  <span className="text-xl sm:text-2xl font-medium text-foreground group-hover:text-brand-red transition-colors">
                     {p.title}
                   </span>
-                  <span className="text-2xl text-foreground/60 ml-4">
-                    {openIndex === i ? "−" : "+"}
+                  <span className="text-2xl text-foreground/30 ml-4 transition-transform duration-300"
+                    style={{ transform: openIndex === i ? "rotate(45deg)" : "none" }}
+                  >
+                    +
                   </span>
                 </button>
                 <AnimatePresence>
@@ -75,7 +80,7 @@ export default function Partnerships() {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 text-foreground/70 leading-relaxed">
+                      <p className="pb-6 text-foreground/50 text-lg leading-relaxed">
                         {p.description}
                       </p>
                     </motion.div>

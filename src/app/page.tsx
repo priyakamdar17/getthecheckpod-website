@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Metrics from "@/components/Metrics";
 import FindUs from "@/components/FindUs";
+import TikToks from "@/components/TikToks";
 import Partners from "@/components/Partners";
 import About from "@/components/About";
 import Partnerships from "@/components/Partnerships";
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Metrics />
         <FindUs />
+        <TikToks />
         <Partners />
         <About />
         <Partnerships />

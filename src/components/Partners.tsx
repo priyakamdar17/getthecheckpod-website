@@ -4,41 +4,41 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const partners = [
-  { name: "OpenAI", src: "/images/partner-openai.png" },
+  { name: "Ramp", src: "/images/partner-openai.png" },
   { name: "Cognition Lab", src: "/images/partner-cognition.png" },
-  { name: "Partner", src: "/images/partner-4.png" },
+  { name: "Kalshi", src: "/images/partner-4.png" },
   { name: "Banana Republic", src: "/images/partner-banana-republic.png" },
   { name: "Gap", src: "/images/partner-gap.png" },
 ];
 
 export default function Partners() {
   return (
-    <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <motion.h3
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+    <section className="py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-2xl sm:text-3xl font-medium text-foreground"
+          className="text-sm uppercase tracking-[0.2em] text-foreground/40 font-medium mb-10"
         >
           Select Collaborators
-        </motion.h3>
+        </motion.p>
 
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 flex flex-wrap items-center gap-8 sm:gap-12"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex flex-wrap items-center gap-10 sm:gap-16"
         >
           {partners.map((partner) => (
-            <div key={partner.name} className="relative h-12 sm:h-16 w-auto">
+            <div key={partner.name} className="relative h-10 sm:h-14 w-auto opacity-70 hover:opacity-100 transition-opacity duration-300">
               <Image
                 src={partner.src}
                 alt={partner.name}
-                width={150}
-                height={64}
+                width={180}
+                height={56}
                 className="h-full w-auto object-contain"
               />
             </div>
