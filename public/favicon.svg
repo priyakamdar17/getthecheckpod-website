@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#faf5d0"/>
+  <text x="256" y="200" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="160" fill="#cf2222">GET</text>
+  <text x="370" y="210" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="72" fill="#cf2222">THE</text>
+  <text x="256" y="380" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="160" fill="#cf2222">CHECK</text>
+  <text x="256" y="460" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="72" fill="#cf2222">PODCAST</text>
+</svg>

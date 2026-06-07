@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   title: "Get the Check Podcast",
   description:
     "Three best friends talking about tech the way our group chat does.",
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/favicon.png",
+  },
   openGraph: {
     title: "Get the Check Podcast",
     description:

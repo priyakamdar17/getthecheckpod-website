@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const socials = [
@@ -13,11 +14,15 @@ export default function Navbar() {
   return (
     <nav className="py-5 sm:py-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between">
-        <Link
-          href="/"
-          className="font-heading text-sm font-bold uppercase tracking-[0.25em] text-brand-red"
-        >
-          GET THE CHECK
+        <Link href="/">
+          <Image
+            src="/images/logo.png"
+            alt="Get the Check Podcast"
+            width={160}
+            height={25}
+            className="h-5 sm:h-6 w-auto"
+            priority
+          />
         </Link>
 
         <div className="flex items-center gap-4 sm:gap-5">
@@ -27,7 +32,7 @@ export default function Navbar() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground/40 hover:text-foreground transition-colors duration-200"
+              className="text-foreground/80 hover:text-brand-red transition-colors duration-200"
               aria-label={s.name}
             >
               {s.icon}

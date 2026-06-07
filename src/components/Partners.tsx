@@ -9,39 +9,77 @@ const partners = [
   { name: "Kalshi", src: "/images/partner-4.png" },
   { name: "Banana Republic", src: "/images/partner-banana-republic.png" },
   { name: "Gap", src: "/images/partner-gap.png" },
+  { name: "Known", src: null },
 ];
 
-export default function Partners() {
+function KnownLogo() {
   return (
-    <section className="py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <svg viewBox="0 0 120 60" className="h-full w-auto" fill="currentColor">
+      <text x="0" y="28" fontFamily="system-ui, sans-serif" fontWeight="400" fontSize="28" letterSpacing="-0.5">kno</text>
+      <text x="0" y="54" fontFamily="system-ui, sans-serif" fontWeight="400" fontSize="28" letterSpacing="-0.5">wn</text>
+    </svg>
+  );
+}
+
+function LogoItem({ partner }: { partner: (typeof partners)[0] }) {
+  if (partner.name === "Known") {
+    return (
+      <div className="flex-shrink-0 h-10 sm:h-14 w-auto opacity-50 text-foreground px-6 sm:px-10">
+        <KnownLogo />
+      </div>
+    );
+  }
+  return (
+    <div className="flex-shrink-0 h-10 sm:h-14 w-auto opacity-50 px-6 sm:px-10">
+      <Image
+        src={partner.src!}
+        alt={partner.name}
+        width={180}
+        height={56}
+        className="h-full w-auto object-contain"
+      />
+    </div>
+  );
+}
+
+export default function Partners() {
+  const doubled = [...partners, ...partners];
+
+  return (
+    <section className="py-20 sm:py-28 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 mb-10">
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-sm uppercase tracking-[0.2em] text-foreground/40 font-medium mb-10"
+          className="text-sm uppercase tracking-[0.2em] text-foreground/40 font-medium"
         >
           Select Collaborators
         </motion.p>
+      </div>
+
+      <div className="relative">
+        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-wrap items-center gap-10 sm:gap-16"
+          className="flex items-center"
+          animate={{ x: [0, -50 * partners.length * 4] }}
+          transition={{
+            x: {
+              duration: 25,
+              repeat: Infinity,
+              ease: "linear",
+            },
+          }}
+          style={{ width: "fit-content" }}
         >
-          {partners.map((partner) => (
-            <div key={partner.name} className="relative h-10 sm:h-14 w-auto opacity-70 hover:opacity-100 transition-opacity duration-300">
-              <Image
-                src={partner.src}
-                alt={partner.name}
-                width={180}
-                height={56}
-                className="h-full w-auto object-contain"
-              />
-            </div>
+          {doubled.map((partner, i) => (
+            <LogoItem key={`${partner.name}-${i}`} partner={partner} />
+          ))}
+          {doubled.map((partner, i) => (
+            <LogoItem key={`${partner.name}-dup-${i}`} partner={partner} />
           ))}
         </motion.div>
       </div>
