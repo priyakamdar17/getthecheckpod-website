@@ -69,9 +69,12 @@ export default function HomeLanding() {
           </a>
           <Link
             href="/about"
-            className="text-sm text-brand-yellow/50 hover:text-brand-yellow transition-colors px-1 py-1"
+            className="text-sm text-brand-yellow/50 hover:text-brand-yellow transition-colors px-1 py-1 inline-flex items-center gap-1"
           >
             More info
+            <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </Link>
         </motion.div>
       </div>

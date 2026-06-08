@@ -10,16 +10,16 @@ const socials = [
   { name: "Substack", href: "https://getthecheckpod.substack.com", icon: <svg viewBox="0 0 24 24" fill="currentColor" className="h-[18px] w-[18px]"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" /></svg> },
 ];
 
-export default function Navbar({ variant = "light" }: { variant?: "light" | "dark" }) {
+export default function Navbar({ variant = "light", showIcons = true }: { variant?: "light" | "dark"; showIcons?: boolean }) {
   const isDark = variant === "dark";
 
   return (
     <nav className="py-5 sm:py-6">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-6 flex items-center justify-between">
         <div className="flex-1" />
 
         <div className="flex items-center gap-4 sm:gap-5">
-          {socials.map((s) => (
+          {showIcons && socials.map((s) => (
             <a
               key={s.name}
               href={s.href}
@@ -31,6 +31,15 @@ export default function Navbar({ variant = "light" }: { variant?: "light" | "dar
               {s.icon}
             </a>
           ))}
+          <a
+            href="/join"
+            className={isDark
+              ? "bg-brand-yellow text-brand-red font-semibold px-5 py-2 rounded-xl text-sm hover:bg-white transition-colors"
+              : "bg-brand-red text-white font-semibold px-5 py-2 rounded-xl text-sm hover:bg-brand-deep-red transition-colors"
+            }
+          >
+            Join Community
+          </a>
         </div>
       </div>
     </nav>
