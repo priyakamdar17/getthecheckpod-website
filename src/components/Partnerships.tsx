@@ -30,7 +30,7 @@ export default function Partnerships() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-24 bg-brand-yellow">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-start">
           <motion.div
@@ -39,7 +39,7 @@ export default function Partnerships() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="font-serif text-5xl sm:text-6xl md:text-7xl text-foreground leading-[1.05]">
+            <h3 className="font-serif text-5xl sm:text-6xl md:text-7xl text-brand-red leading-[1.05]">
               Let&apos;s
               <br />
               Partner!
@@ -54,7 +54,7 @@ export default function Partnerships() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="border-t border-foreground/10 last:border-b"
+                className="border-t border-brand-red/20 last:border-b"
               >
                 <button
                   onClick={() =>
@@ -62,10 +62,10 @@ export default function Partnerships() {
                   }
                   className="w-full flex items-center justify-between py-6 text-left group"
                 >
-                  <span className="text-xl sm:text-2xl font-medium text-foreground group-hover:text-brand-red transition-colors">
+                  <span className="text-xl sm:text-2xl font-medium text-brand-red group-hover:text-brand-deep-red transition-colors">
                     {p.title}
                   </span>
-                  <span className="text-2xl text-foreground/30 ml-4 transition-transform duration-300"
+                  <span className="text-2xl text-brand-red/30 ml-4 transition-transform duration-300"
                     style={{ transform: openIndex === i ? "rotate(45deg)" : "none" }}
                   >
                     +
@@ -80,7 +80,7 @@ export default function Partnerships() {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 text-foreground/50 text-lg leading-relaxed">
+                      <p className="pb-6 text-brand-red/60 text-lg leading-relaxed">
                         {p.description}
                       </p>
                     </motion.div>

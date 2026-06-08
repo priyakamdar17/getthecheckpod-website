@@ -47,7 +47,7 @@ function CountUp({
 function CountUpText({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  return <span ref={ref}>{inView ? text : " "}</span>;
+  return <span ref={ref}>{inView ? text : " "}</span>;
 }
 
 const metrics = [
@@ -76,7 +76,7 @@ const metrics = [
 
 export default function Metrics() {
   return (
-    <section className="py-20 sm:py-28 bg-brand-yellow">
+    <section className="py-16 sm:py-20 bg-brand-red">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           {metrics.map((m, i) => (
@@ -88,10 +88,10 @@ export default function Metrics() {
               transition={{ delay: i * 0.1, duration: 0.6 }}
               className="text-center sm:text-left"
             >
-              <div className="text-5xl sm:text-6xl md:text-7xl font-bold text-foreground tabular-nums tracking-tight">
+              <div className="text-5xl sm:text-6xl md:text-7xl font-bold text-brand-yellow tabular-nums tracking-tight">
                 {m.render()}
               </div>
-              <div className="mt-3 text-sm sm:text-base text-foreground/50 whitespace-pre-line">
+              <div className="mt-3 text-base sm:text-lg text-brand-yellow/60 whitespace-pre-line">
                 {m.label}
               </div>
             </motion.div>

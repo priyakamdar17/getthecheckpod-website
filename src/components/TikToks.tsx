@@ -10,7 +10,7 @@ const videoIds = [
 
 export default function TikToks() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-14 sm:py-20 bg-brand-red">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -16,22 +16,7 @@ export default function Navbar({ variant = "light" }: { variant?: "light" | "dar
   return (
     <nav className="py-5 sm:py-6">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-        <Link href="/">
-          {isDark ? (
-            <span className="font-heading text-sm font-bold uppercase tracking-[0.25em] text-white">
-              GET THE CHECK
-            </span>
-          ) : (
-            <Image
-              src="/images/logo.png"
-              alt="Get the Check Podcast"
-              width={160}
-              height={25}
-              className="h-5 sm:h-6 w-auto"
-              priority
-            />
-          )}
-        </Link>
+        <div className="flex-1" />
 
         <div className="flex items-center gap-4 sm:gap-5">
           {socials.map((s) => (

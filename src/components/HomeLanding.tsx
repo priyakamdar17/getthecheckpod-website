@@ -60,7 +60,7 @@ export default function HomeLanding() {
             href="https://www.youtube.com/@getthecheckpod"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-brand-yellow text-brand-red font-semibold px-7 py-3.5 rounded-xl text-sm hover:bg-white transition-colors"
+            className="inline-flex items-center gap-2 bg-brand-yellow text-brand-red font-bold px-10 py-4 rounded-2xl text-base hover:bg-white transition-colors"
           >
             Watch Now
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">

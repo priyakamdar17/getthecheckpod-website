@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 
 export default function About() {
   return (
-    <section className="py-24 sm:py-32 bg-brand-yellow">
+    <section className="py-16 sm:py-24 bg-brand-red">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.h3
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="font-serif text-4xl sm:text-5xl md:text-6xl text-foreground leading-[1.1]"
+          className="font-serif text-5xl sm:text-6xl md:text-7xl text-brand-yellow leading-[1.08]"
         >
           About Anika,{" "}
           <br className="hidden sm:block" />
@@ -23,7 +23,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-8 sm:mt-10 max-w-xl space-y-5 text-foreground/60 text-lg sm:text-xl leading-relaxed"
+          className="mt-8 sm:mt-10 max-w-xl space-y-5 text-brand-yellow/75 text-lg sm:text-xl leading-relaxed"
         >
           <p>
             We&apos;re three best friends working at tech startups. We were

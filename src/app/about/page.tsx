@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import AboutPhotos from "@/components/AboutPhotos";
 import Metrics from "@/components/Metrics";
 import Partners from "@/components/Partners";
 import TikToks from "@/components/TikToks";
@@ -15,10 +15,10 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <Navbar />
+    <div className="bg-brand-red">
+      <Navbar variant="dark" />
       <main className="flex-1">
-        <Hero />
+        <AboutPhotos />
         <Metrics />
         <Partners />
         <TikToks />
@@ -26,6 +26,6 @@ export default function AboutPage() {
         <Partnerships />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
