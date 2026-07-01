@@ -15,8 +15,8 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-brand-red">
-      <Navbar variant="dark" />
+    <div className="bg-white">
+      <Navbar variant="light" />
       <main className="flex-1">
         <AboutPhotos />
         <Metrics />

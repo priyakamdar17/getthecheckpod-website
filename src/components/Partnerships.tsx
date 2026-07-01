@@ -39,7 +39,7 @@ export default function Partnerships() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="font-serif text-5xl sm:text-6xl md:text-7xl text-brand-red leading-[1.05]">
+            <h3 className="font-sans font-bold text-5xl sm:text-6xl md:text-7xl text-brand-red leading-[1.05]">
               Let&apos;s
               <br />
               Partner!

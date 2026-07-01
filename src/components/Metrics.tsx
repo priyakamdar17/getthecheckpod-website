@@ -86,7 +86,7 @@ export default function Metrics() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="text-center sm:text-left"
+              className="text-center"
             >
               <div className="text-5xl sm:text-6xl md:text-7xl font-bold text-brand-yellow tabular-nums tracking-tight">
                 {m.render()}
