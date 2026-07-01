@@ -16,7 +16,16 @@ export default function Navbar({ variant = "light", showIcons = true }: { varian
   return (
     <nav className="py-5 sm:py-6">
       <div className="w-full px-4 sm:px-6 flex items-center justify-between">
-        <div className="flex-1" />
+        <Link href="/" className="hidden md:block">
+          <Image
+            src="/images/logo-gtc.png"
+            alt="Get the Check Podcast"
+            width={80}
+            height={80}
+            className="h-12 w-auto object-contain"
+          />
+        </Link>
+        <div className="flex-1 md:hidden" />
 
         <div className="flex items-center gap-4 sm:gap-5">
           {showIcons && socials.map((s) => (
